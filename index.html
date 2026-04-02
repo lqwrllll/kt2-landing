@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Cosmica — натуральная косметика</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s;
+    }
+
+    :root {
+      --bg-body: #fef9f5;
+      --bg-header: #ffffff;
+      --bg-card: #ffffff;
+      --bg-footer: #2c2a2b;
+      --text-primary: #2d2a2b;
+      --text-secondary: #6b5b5e;
+      --text-footer: #f0e2dc;
+      --accent: #e8846e;
+      --accent-hover: #d46b54;
+      --border-light: #ffe3da;
+      --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.05);
+      --btn-buy: #e8846e;
+      --counter-bg: #fff0ea;
+    }
+
+    body.dark-theme {
+      --bg-body: #1e1a1b;
+      --bg-header: #2c2628;
+      --bg-card: #2c2628;
+      --bg-footer: #151112;
+      --text-primary: #fae6df;
+      --text-secondary: #e2cbc3;
+      --text-footer: #f0d9d1;
+      --border-light: #4a3e41;
+      --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.3);
+      --btn-buy: #f08b74;
+      --counter-bg: #423638;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      background-color: var(--bg-header);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, var(--accent), #c97b64);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .cart-indicator {
+      background: var(--counter-bg);
+      padding: 8px 20px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+    }
+
+    .cart-counter {
+      font-size: 1.4rem;
+      font-weight: 800;
+      min-width: 40px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .cart-controls {
+      display: flex;
+      gap: 12px;
+    }
+
+    .cart-btn {
+      background: var(--accent);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-btn.minus {
+      background: #9b7b70;
+    }
+
+    .cart-btn.minus:hover {
+      background: #7f6257;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, var(--bg-header), var(--bg-card));
+      margin: 48px 0 56px;
+      border-radius: 56px;
+      padding: 52px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content h2 {
+      font-size: 2.8rem;
+      font-family: 'Playfair Display', 'Georgia', serif;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .hero-image {
+      flex: 0.6;
+      text-align: center;
+      font-size: 5rem;
+    }
+
+    .products-section {
+      margin: 60px 0;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 34px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: 32px;
+      padding: 28px 20px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .product-icon {
+      font-size: 3.2rem;
+      margin-bottom: 16px;
+    }
+
+    .product-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 14px 0;
+    }
+
+    .buy-btn {
+      background: var(--btn-buy);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .buy-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .promo-block {
+      background: linear-gradient(115deg, var(--bg-header), var(--bg-card));
+      border-radius: 48px;
+      padding: 32px 28px;
+      margin: 52px 0;
+      text-align: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .promo-title {
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 12px;
+    }
+
+    .review-slider {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      padding: 20px 18px;
+      border-radius: 32px;
+      max-width: 260px;
+      border: 1px solid var(--border-light);
+    }
+
+    .review-text {
+      font-style: italic;
+      margin: 12px 0;
+    }
+
+    .review-author {
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .next-review-btn {
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .feedback-form {
+      background: var(--bg-card);
+      border-radius: 48px;
+      padding: 44px 40px;
+      margin: 60px 0;
+      border: 1px solid var(--border-light);
+    }
+
+    .form-title {
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 50px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,132,110,0.2);
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .form-message {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .footer {
+      background-color: var(--bg-footer);
+      color: var(--text-footer);
+      padding: 44px 0 28px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #eccfc5;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .footer-copyright {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid #524446;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero-content h2 { font-size: 2rem; }
+      .hero { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <h1> Cosmetica</h1>
+    </div>
+    <div style="display: flex; gap: 20px; align-items: center;">
+      <div class="cart-indicator">
+        <span>Корзина</span>
+        <span class="cart-counter" id="cartTotalCount">0</span>
+        <div class="cart-controls">
+          <button class="cart-btn minus" id="decrementCartBtn" aria-label="Убрать">−</button>
+          <button class="cart-btn" id="incrementCartBtn" aria-label="Добавить">+</button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggleBtn"> Сменить тему</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Сияние без компромиссов</h2>
+      <p>Органическая косметика с любовью к природе и вашей коже. Дарим нежность с каждым применением.</p>
+      <button class="btn-outline" id="heroMoreBtn">Узнать подробнее </button>
+    </div>
+    <div class="hero-image">
+      
+    </div>
+  </section>
+
+  <section class="products-section">
+    <h2 class="section-title">
+      Бестселлеры</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon"></div>
+        <h3 class="product-title">Увлажняющий крем</h3>
+        <p class="product-price">1 490 ₽</p>
+        <button class="buy-btn" data-product="Увлажняющий крем">В корзину</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon"></div>
+        <h3 class="product-title">Тоник с ромашкой</h3>
+        <p class="product-price">890 ₽</p>
+        <button class="buy-btn" data-product="Тоник с ромашкой">В корзину</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon"></div>
+        <h3 class="product-title">Сыворотка витамин С</h3>
+        <p class="product-price">2 190 ₽</p>
+        <button class="buy-btn" data-product="Сыворотка витамин С">В корзину</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon"></div>
+        <h3 class="product-title">Пилинг-маска</h3>
+        <p class="product-price">1 190 ₽</p>
+        <button class="buy-btn" data-product="Пилинг-маска">В корзину</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="promo-block">
+    <div class="promo-title"> Отзывы наших клиентов</div>
+    <div class="review-slider" id="reviewSlider">
+      <div class="review-card">
+        <div class="review-text">“Крем просто волшебный! Кожа сияет, увлажнение на весь день. Обязательно закажу ещё.”</div>
+        <div class="review-author"> Алина</div>
+      </div>
+      <div class="review-card">
+        <div class="review-text">“Тоник с ромашкой снял покраснения, очень мягкий и приятный аромат. Люблю Cosmica!”</div>
+        <div class="review-author"> Екатерина</div>
+      </div>
+      <div class="review-card">
+        <div class="review-text">“Сыворотка заметно осветлила пигментацию. Спасибо за натуральный состав.”</div>
+        <div class="review-author"> Мария</div>
+      </div>
+    </div>
+    <button class="next-review-btn" id="randomReviewBtn"> Случайный отзыв</button>
+    <p id="reviewMessage" style="margin-top: 18px; font-size: 0.9rem;"></p>
+  </div>
+
+  <section class="feedback-form">
+    <h2 class="form-title"> Подберите свой уход</h2>
+    <form id="cosmeticForm">
+      <div class="form-group">
+        <label>1. Ваше имя</label>
+        <input type="text" name="name" placeholder="Например, Анастасия" required>
+      </div>
+      <div class="form-group">
+        <label>2. Контактный телефон или email</label>
+        <input type="email" name="contact" placeholder="hello@cosmica.ru" required>
+      </div>
+
+      </div>
+      <div class="form-group">
+        <label>5. Ваши пожелания или вопрос</label>
+        <textarea rows="2" name="comment" placeholder="Напишите пару слов..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Получить консультацию</button>
+      <div id="formFeedback" class="form-message"></div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <h4>Cosmica beauty</h4>
+      <p>Чистая косметика без жестокости</p>
+      <p>© 2025 Все права защищены</p>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <p> +7 (999) 321-88-44</p>
+      <p> care@cosmica.ru</p>
+    </div>
+    <div class="footer-col">
+      <h4>Магазины</h4>
+      <p> Москва, Санкт-Петербург</p>
+      <p> Доставка по всей России</p>
+    </div>
+  </div>
+  <div class="footer-copyright">
+  
+  </div>
+</footer>
+
+<script>
+  const themeBtn = document.getElementById('themeToggleBtn');
+  const bodyEl = document.body;
+  const saved = localStorage.getItem('cosmicaTheme');
+  if (saved === 'dark') bodyEl.classList.add('dark-theme');
+  themeBtn.addEventListener('click', () => {
+    bodyEl.classList.toggle('dark-theme');
+    const isDark = bodyEl.classList.contains('dark-theme');
+    localStorage.setItem('cosmicaTheme', isDark ? 'dark' : 'light');
+  });
+
+  let cartCount = 0;
+  const cartSpan = document.getElementById('cartTotalCount');
+  const incCart = document.getElementById('incrementCartBtn');
+  const decCart = document.getElementById('decrementCartBtn');
+
+  function updateCartUI() {
+    cartSpan.innerText = cartCount;
+  }
+  function addOneToCart() {
+    cartCount++;
+    updateCartUI();
+    cartSpan.style.transform = 'scale(1.2)';
+    setTimeout(() => { cartSpan.style.transform = ''; }, 200);
+  }
+  function removeOneFromCart() {
+    if (cartCount > 0) {
+      cartCount--;
+      updateCartUI();
+      cartSpan.style.transform = 'scale(0.9)';
+      setTimeout(() => { cartSpan.style.transform = ''; }, 150);
+    } else {
+      alert('Корзина пуста, нечего убирать');
+    }
+  }
+  incCart.addEventListener('click', addOneToCart);
+  decCart.addEventListener('click', removeOneFromCart);
+
+  const buyBtns = document.querySelectorAll('.buy-btn');
+  buyBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      addOneToCart();
+      const originalText = btn.innerText;
+      btn.innerText = '✓ Добавлено!';
+      setTimeout(() => { btn.innerText = originalText; }, 800);
+    });
+  });
+
+  const heroBtn = document.getElementById('heroMoreBtn');
+  heroBtn.addEventListener('click', () => {
+    document.querySelector('.products-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  const reviews = [
+    { text: "Крем “Нежность” идеально подходит для зимы, кожа напитанная! Обожаю.", author: "— Виктория" },
+    { text: "Очень классный тоник, сужает поры и успокаивает. Теперь только Cosmica.", author: "— Дарья" },
+    { text: "Сыворотка Vitamin C — восторг! Выравнивает тон и придает свечение.", author: "— Ольга" },
+    { text: "Маска-пилинг мягко отшелушивает, кожа гладкая как шелк. Советую всем!", author: "— Анна" },
+    { text: "Увлажняющий крем легкий, не жирный, идеально под макияж. Люблю!", author: "— Елена" }
+  ];
+  const randomBtn = document.getElementById('randomReviewBtn');
+  const reviewMsg = document.getElementById('reviewMessage');
+  randomBtn.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * reviews.length);
+    const rev = reviews[randomIndex];
+    reviewMsg.innerHTML = ` "${rev.text}" ${rev.author}`;
+    reviewMsg.style.color = 'var(--accent)';
+    reviewMsg.style.fontWeight = '500';
+    setTimeout(() => {
+      if(reviewMsg.innerHTML.includes("")) {
+        setTimeout(() => {}, 3000);
+      }
+    }, 200);
+  });
+
+  const form = document.getElementById('cosmeticForm');
+  const formFeedback = document.getElementById('formFeedback');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameField = form.querySelector('input[name="name"]');
+    const contactField = form.querySelector('input[name="contact"]');
+    if (!nameField.value.trim() || !contactField.value.trim()) {
+      formFeedback.innerHTML = ' Пожалуйста, заполните имя и контактные данные.';
+      formFeedback.style.color = '#e8846e';
+      return;
+    }
+    const formData = new FormData(form);
+    console.log('=== Косметическая анкета ===');
+    for (let [key, val] of formData.entries()) {
+      console.log(`${key}: ${val}`);
+    }
+    formFeedback.innerHTML = ' Спасибо! Наш косметолог свяжется с вами в течение часа.';
+    formFeedback.style.color = '#6fbf6e';
+    form.reset();
+    setTimeout(() => {
+      formFeedback.innerHTML = '';
+    }, 4500);
+  });
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
